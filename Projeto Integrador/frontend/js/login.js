@@ -1,4 +1,4 @@
-const API_CADASTRO = "http://127.0.0.1:8000/api/cadastro.php";
+const API_LOGIN = "http://127.0.0.1:8000/api/login.php";
 
 const formulario = document.getElementById("form-login");
 const mensagem = document.getElementById("mensagem-login");

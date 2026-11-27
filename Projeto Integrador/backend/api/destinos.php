@@ -1,9 +1,12 @@
 <?php
 
+session_start();
+
 require_once __DIR__ . "/../config/conexao.php";
 
 // PERMISSÕES DE ACESSO
-header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Origin: http://127.0.0.1:5501");
+header("Access-Control-Allow-Credentials: true");
 header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type");
 header("Content-Type: application/json; charset=UTF-8");
@@ -34,6 +37,24 @@ function imagemPadrao($nome) {
 }
 
 $metodo = $_SERVER["REQUEST_METHOD"];
+
+// VERIFICAR SE O USUÁRIO É ADMINISTRADOR
+if (in_array($metodo, ["POST", "PUT", "DELETE"])) {
+
+    if (
+        !isset($_SESSION["usuario_id"]) ||
+        !isset($_SESSION["usuario_tipo"]) ||
+        $_SESSION["usuario_tipo"] !== "admin"
+    ) {
+        http_response_code(403);
+
+        echo json_encode([
+            "erro" => "Acesso negado. Somente administradores podem alterar destinos."
+        ]);
+
+        exit;
+    }
+}
 
 try {
 

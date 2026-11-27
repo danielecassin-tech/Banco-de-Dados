@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meu perfil | World Explorer</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="painel-cliente">
+
+    <header class="cabecalho">
+
+        <a href="../index.html" class="logo">
+            WORLD <span>EXPLORER</span>
+        </a>
+
+        <nav>
+            <a href="../index.html">Início</a>
+            <a href="../destinos.html">Destinos</a>
+            <a href="../pacotes.html">Pacotes</a>
+            <a href="painel.html">Minha conta</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="painel-boas-vindas">
+
+            <p>MINHA CONTA</p>
+
+            <h1>Meu perfil</h1>
+
+            <p>
+                Consulte suas informações pessoais e mantenha
+                seus dados atualizados.
+            </p>
+
+        </section>
+
+        <section class="painel-opcoes">
+
+            <h2>Minhas informações</h2>
+
+            <div class="painel-card">
+
+                <p><strong>Nome completo:</strong></p>
+                <p id="perfil-nome">Carregando...</p>
+
+                <br>
+
+                <p><strong>E-mail:</strong></p>
+                <p id="perfil-email">Carregando...</p>
+
+                <br>
+
+                <p><strong>Telefone:</strong></p>
+                <p id="perfil-telefone">Carregando...</p>
+
+                <br>
+
+                <p><strong>Tipo de conta:</strong></p>
+                <p id="perfil-tipo">Carregando...</p>
+
+            </div>
+
+        </section>
+
+        <section class="painel-convite">
+
+            <h2>Seus dados, suas viagens.</h2>
+
+            <p>
+                Mantenha suas informações atualizadas para
+                facilitar sua experiência com a World Explorer.
+            </p>
+
+            <a href="painel.html" class="botao-principal">
+                Voltar à minha conta
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 World Explorer. Todos os direitos reservados.</p>
+    </footer>
+    
+
+<script>
+
+// CARREGAR DADOS DO PERFIL
+async function carregarPerfil() {
+
+    try {
+
+        const resposta = await fetch(
+            "http://127.0.0.1:8000/api/perfil.php",
+            {
+                credentials: "include"
+            }
+        );
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+            window.location.href = "../autenticacao/login.html";
+            return;
+        }
+
+        const usuario = dados.usuario;
+
+        document.getElementById("perfil-nome").textContent =
+            usuario.nome;
+
+        document.getElementById("perfil-email").textContent =
+            usuario.email;
+
+        document.getElementById("perfil-telefone").textContent =
+            usuario.telefone || "Não informado";
+
+        document.getElementById("perfil-tipo").textContent =
+            usuario.tipo === "admin" ? "Administrador" : "Cliente";
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        document.getElementById("perfil-nome").textContent =
+            "Não foi possível carregar os dados.";
+
+    }
+
+}
+
+carregarPerfil();
+
+</script>
+</body>
+</html>
+
+</body>
+</html>
