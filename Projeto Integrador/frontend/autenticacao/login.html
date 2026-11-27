@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | World Explorer</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="pagina-login">
+
+    <main class="login-container">
+
+        <section class="login-apresentacao">
+            <a href="../index.html" class="logo">
+                WORLD <span>EXPLORER</span>
+            </a>
+
+            <h1>O mundo espera por você.</h1>
+
+            <p>
+                Acesse sua conta e continue planejando
+                experiências inesquecíveis.
+            </p>
+        </section>
+
+        <section class="login-formulario">
+
+            <h2>Bem-vindo!</h2>
+
+            <p>Entre na sua conta para continuar.</p>
+
+            <form id="form-login">
+
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Digite seu e-mail"
+                    required
+                >
+
+                <label for="senha">Senha</label>
+                <input
+                    type="password"
+                    id="senha"
+                    placeholder="Digite sua senha"
+                    required
+                >
+
+                <button type="submit">
+                    Entrar
+                </button>
+
+                <p id="mensagem-login"></p>
+
+            </form>
+
+            <div class="login-cadastro">
+                <p>Ainda não possui uma conta?</p>
+                <a href="../cliente/cadastro.html">
+                    Criar minha conta
+                </a>
+            </div>
+
+            <a href="../index.html" class="voltar-inicio">
+                Voltar para o início
+            </a>
+
+        </section>
+
+    </main>
+    <script src="../js/login.js"></script>
+</body>
+</html>
+

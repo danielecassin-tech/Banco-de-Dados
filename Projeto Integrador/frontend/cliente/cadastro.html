@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Criar conta | World Explorer</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="pagina-login">
+
+    <main class="login-container">
+
+        <section class="login-apresentacao">
+
+            <a href="../index.html" class="logo">
+                WORLD <span>EXPLORER</span>
+            </a>
+
+            <h1>Comece a explorar.</h1>
+
+            <p>
+                Crie sua conta e descubra destinos incríveis,
+                novas culturas e experiências pelo mundo.
+            </p>
+
+        </section>
+
+        <section class="login-formulario">
+
+            <h2>Criar minha conta</h2>
+
+            <p>Preencha seus dados para começar.</p>
+
+            <form id="form-cadastro">
+
+                <label for="nome">Nome completo</label>
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Digite seu nome completo"
+                    required
+                >
+
+                <label for="email-cadastro">E-mail</label>
+                <input
+                    type="email"
+                    id="email-cadastro"
+                    placeholder="Digite seu e-mail"
+                    required
+                >
+
+                <label for="telefone">Telefone</label>
+                <input
+                    type="tel"
+                    id="telefone"
+                    placeholder="Digite seu telefone"
+                    required
+                >
+
+                <label for="senha-cadastro">Senha</label>
+                <input
+                    type="password"
+                    id="senha-cadastro"
+                    placeholder="Crie uma senha"
+                    minlength="8"
+                    required
+                >
+
+                <label for="confirmar-senha">Confirmar senha</label>
+                <input
+                    type="password"
+                    id="confirmar-senha"
+                    placeholder="Digite sua senha novamente"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit">
+                    Criar conta
+                </button>
+
+                <p id="mensagem-cadastro"></p>
+
+            </form>
+
+            <div class="login-cadastro">
+                <p>Já possui uma conta?</p>
+
+                <a href="../autenticacao/login.html">
+                    Fazer login
+                </a>
+            </div>
+
+            <a href="../index.html" class="voltar-inicio">
+                Voltar para o início
+            </a>
+
+        </section>
+
+    </main>
+<script src="../js/cadastro.js"></script>
+</body>
+</html>

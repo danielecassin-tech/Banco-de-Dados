@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gerenciar destinos | World Explorer</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+
+        <a href="../index.html" class="logo">
+            WORLD <span>EXPLORER</span>
+        </a>
+
+        <nav>
+            <a href="dashboard.html">Painel</a>
+            <a href="destinos.html">Destinos</a>
+        </nav>
+
+        <a href="../autenticacao/login.html" class="botao-nav">
+            Sair da conta
+        </a>
+
+    </header>
+
+    <main>
+
+        <section class="catalogo">
+
+            <div class="catalogo-titulo">
+
+                <p class="subtitulo">ADMINISTRAÇÃO</p>
+
+                <h1>Gerenciar destinos</h1>
+
+                <p>
+                    Cadastre, edite, consulte e exclua os destinos
+                    disponíveis na World Explorer.
+                </p>
+
+            </div>
+
+            <div class="pesquisa">
+
+                <input
+                    type="text"
+                    id="pesquisa"
+                    placeholder="Pesquisar destino, país ou cidade..."
+                >
+
+            </div>
+
+            <div id="lista-destinos" class="lista-destinos">
+
+                <p>Carregando destinos...</p>
+
+            </div>
+
+        </section>
+
+        <section class="cadastro" id="cadastro">
+
+            <p class="subtitulo">ÁREA ADMINISTRATIVA</p>
+
+            <h2>Cadastrar destino</h2>
+
+            <form id="form-destino">
+
+                <input type="hidden" id="destino-id">
+
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Nome do destino"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="pais"
+                    placeholder="País"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="cidade"
+                    placeholder="Cidade"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="tipo"
+                    placeholder="Tipo de destino"
+                >
+
+                <input
+                    type="number"
+                    id="preco"
+                    placeholder="Preço médio"
+                    min="0"
+                    step="0.01"
+                >
+
+                <input
+                    type="text"
+                    id="imagem"
+                    placeholder="Endereço da imagem (opcional)"
+                >
+
+                <textarea
+                    id="descricao"
+                    placeholder="Descrição do destino"
+                ></textarea>
+
+                <button type="submit" id="botao-salvar">
+                    Cadastrar destino
+                </button>
+
+                <button type="button" id="botao-cancelar" hidden>
+                    Cancelar edição
+                </button>
+
+            </form>
+
+            <p id="mensagem"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 World Explorer. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+
+</body>
+</html>

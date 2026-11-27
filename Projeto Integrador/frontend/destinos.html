@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore destinos nacionais e internacionais com a World Explorer.">
+
+    <title>Destinos | World Explorer</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+
+        <a href="index.html" class="logo">
+            WORLD <span>EXPLORER</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="destinos.html">Destinos</a>
+            <a href="sobre.html">Sobre nós</a>
+            <a href="pacotes.html">Pacotes</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+
+        <!-- ACESSO ÀS CONTAS -->
+        <div class="botoes-conta">
+
+            <a href="autenticacao/login.html" class="botao-nav">
+                Entrar
+            </a>
+
+            <a href="cliente/cadastro.html" class="botao-nav">
+                Criar conta
+            </a>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- CATÁLOGO PÚBLICO -->
+        <section class="catalogo">
+
+            <div class="catalogo-titulo">
+
+                <p class="subtitulo">DESCUBRA O MUNDO</p>
+
+                <h1>Explore nossos destinos</h1>
+
+                <p>
+                    Encontre lugares incríveis, conheça novas culturas
+                    e escolha sua próxima aventura.
+                </p>
+
+            </div>
+
+            <!-- PESQUISA -->
+            <div class="pesquisa">
+
+                <input
+                    type="text"
+                    id="pesquisa"
+                    placeholder="Pesquisar destino, país ou cidade..."
+                    aria-label="Pesquisar destinos"
+                >
+
+            </div>
+
+            <!-- DESTINOS DISPONÍVEIS -->
+            <div id="lista-destinos" class="lista-destinos">
+
+                <p>Carregando destinos...</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>© 2026 World Explorer. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- JAVASCRIPT PÚBLICO -->
+    <script src="js/destinos-publicos.js"></script>
+
+</body>
+</html>
+

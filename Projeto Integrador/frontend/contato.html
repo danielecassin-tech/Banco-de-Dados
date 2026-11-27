@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contato | World Explorer</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+
+        <a href="index.html" class="logo">
+            WORLD <span>EXPLORER</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="destinos.html">Destinos</a>
+            <a href="sobre.html">Sobre nós</a>
+            <a href="pacotes.html">Pacotes</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+
+        <div class="botoes-conta">
+
+            <a href="autenticacao/login.html" class="botao-nav">
+                Entrar
+            </a>
+
+            <a href="cliente/cadastro.html" class="botao-nav">
+                Criar conta
+            </a>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- APRESENTAÇÃO -->
+        <section class="contato-hero">
+
+            <h1>Vamos planejar sua próxima viagem?</h1>
+
+            <p>
+                Entre em contato com a World Explorer.
+                Será um prazer ajudar você a explorar o mundo.
+            </p>
+
+        </section>
+
+        <!-- ÁREA DE CONTATO -->
+        <section class="contato-area">
+
+            <div class="contato-informacoes">
+
+                <h2>Fale com a gente</h2>
+
+                <p>
+                    Tem dúvidas, sugestões ou deseja conhecer nossos pacotes?
+                    Envie uma mensagem!
+                </p>
+
+                <div class="contato-detalhe">
+
+                    <h3>Atendimento</h3>
+
+                    <p>
+                        Estamos aqui para ajudar você a planejar
+                        sua próxima experiência.
+                    </p>
+
+                </div>
+
+                <div class="contato-detalhe">
+
+                    <h3>World Explorer</h3>
+
+                    <p>
+                        Transformando destinos em experiências inesquecíveis.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FORMULÁRIO -->
+            <form class="form-contato" id="form-contato">
+
+                <h2>Envie sua mensagem</h2>
+
+                <label for="contato-nome">Nome completo</label>
+
+                <input
+                    type="text"
+                    id="contato-nome"
+                    placeholder="Digite seu nome"
+                    required
+                >
+
+                <label for="contato-email">E-mail</label>
+
+                <input
+                    type="email"
+                    id="contato-email"
+                    placeholder="Digite seu e-mail"
+                    required
+                >
+
+                <label for="contato-assunto">Assunto</label>
+
+                <input
+                    type="text"
+                    id="contato-assunto"
+                    placeholder="Sobre o que deseja conversar?"
+                    required
+                >
+
+                <label for="contato-mensagem">Mensagem</label>
+
+                <textarea
+                    id="contato-mensagem"
+                    rows="5"
+                    placeholder="Escreva sua mensagem..."
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Enviar mensagem
+                </button>
+
+                <p id="contato-feedback"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+
+        <p>© 2026 World Explorer. Todos os direitos reservados.</p>
+
+    </footer>
+
+</body>
+</html>
+
