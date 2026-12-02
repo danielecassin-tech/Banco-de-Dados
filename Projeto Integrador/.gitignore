@@ -1,0 +1,11 @@
+# Arquivos com informações privadas
+.env
+
+# Dependências
+/vendor/
+
+# Arquivos temporários
+*.log
+
+# Configurações pessoais do VS Code
+.vscode/
