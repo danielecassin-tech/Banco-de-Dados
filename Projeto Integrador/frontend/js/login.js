@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 
+=======
+>>>>>>> 838682acd7b4e91407a242ab78be0c4b87a2be4b
 const API_LOGIN = "http://127.0.0.1:8000/api/login.php";
 
 const formulario = document.getElementById("form-login");

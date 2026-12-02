@@ -26,9 +26,9 @@
             <a href="../pacotes.html">Pacotes</a>
         </nav>
 
-        <a href="../autenticacao/login.html" class="botao-nav">
+        <button type="button" class="botao-nav" id="botao-sair">
             Sair da conta
-        </a>
+        </button>
 
     </header>
 
@@ -39,7 +39,7 @@
 
             <p>ÁREA DO CLIENTE</p>
 
-            <h1>Bem-vindo à sua área de viagens!</h1>
+            <h1 id="mensagem-boas-vindas">Bem-vindo à sua área de viagens!</h1>
 
             <p>
                 Aqui você acompanha suas reservas e organiza
@@ -109,6 +109,83 @@
         <p>© 2026 World Explorer. Todos os direitos reservados.</p>
     </footer>
 
+    <!-- ENCERRAR SESSÃO -->
+    <script>
+
+        const botaoSair = document.getElementById("botao-sair");
+
+        // CARREGAR NOME DO CLIENTE
+async function carregarDadosCliente() {
+
+    try {
+
+        const resposta = await fetch(
+            "http://127.0.0.1:8000/api/verificar_sessao.php",
+            {
+                credentials: "include"
+            }
+        );
+
+        if (!resposta.ok) {
+            window.location.href = "../autenticacao/login.html";
+            return;
+        }
+
+        const dados = await resposta.json();
+
+        if (dados.usuario.tipo !== "cliente") {
+            window.location.href = "../admin/dashboard.html";
+            return;
+        }
+
+        document.getElementById("mensagem-boas-vindas").textContent =
+            `Bem-vindo(a), ${dados.usuario.nome}!`;
+
+    } catch (erro) {
+
+        console.error(erro);
+        alert("Não foi possível carregar os dados da sua conta.");
+
+    }
+
+}
+
+carregarDadosCliente();
+
+        botaoSair.addEventListener("click", async function () {
+
+            try {
+
+                const resposta = await fetch(
+                    "http://127.0.0.1:8000/api/logout.php",
+                    {
+                        method: "POST",
+                        credentials: "include"
+                    }
+                );
+
+                if (resposta.ok) {
+
+                    window.location.href = "../autenticacao/login.html";
+
+                } else {
+
+                    alert("Não foi possível sair da conta.");
+
+                }
+
+            } catch (erro) {
+
+                console.error(erro);
+                alert("Erro ao conectar com o servidor.");
+
+            }
+
+        });
+
+    </script>
+
 </body>
 </html>
+
 
