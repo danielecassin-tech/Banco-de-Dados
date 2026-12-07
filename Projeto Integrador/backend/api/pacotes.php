@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -17,25 +18,42 @@ if ($_SERVER["REQUEST_METHOD"] === "OPTIONS") {
 
 $metodo = $_SERVER["REQUEST_METHOD"];
 
+// VERIFICAR SE O USUÁRIO É ADMINISTRADOR
+$ehAdmin = (
+    isset($_SESSION["usuario_id"]) &&
+    isset($_SESSION["usuario_tipo"]) &&
+    $_SESSION["usuario_tipo"] === "admin"
+);
+
+// SOMENTE ADMINISTRADORES PODEM ALTERAR PACOTES
+if ($metodo !== "GET" && !$ehAdmin) {
+    http_response_code(403);
+    echo json_encode([
+        "erro" => "Acesso permitido somente ao administrador."
+    ]);
+    exit;
+}
+
 try {
 
-    // VERIFICAR SE É ADMINISTRADOR
-    if (
-        !isset($_SESSION["usuario_id"]) ||
-        !isset($_SESSION["usuario_tipo"]) ||
-        $_SESSION["usuario_tipo"] !== "admin"
-    ) {
-        http_response_code(403);
-        echo json_encode([
-            "erro" => "Acesso permitido somente ao administrador."
-        ]);
-        exit;
-    }
-
+    // ==========================================
     // LISTAR PACOTES
+    // ==========================================
     if ($metodo === "GET") {
 
-        $sql = "SELECT * FROM pacotes ORDER BY id DESC";
+        if ($ehAdmin) {
+
+            // Administrador visualiza todos
+            $sql = "SELECT * FROM pacotes ORDER BY id DESC";
+
+        } else {
+
+            // Visitantes visualizam somente destaques
+            $sql = "SELECT * FROM pacotes
+                    WHERE destaque = TRUE
+                    ORDER BY id DESC";
+        }
+
         $consulta = $pdo->query($sql);
 
         echo json_encode([
@@ -43,7 +61,9 @@ try {
         ]);
     }
 
+    // ==========================================
     // CADASTRAR PACOTE
+    // ==========================================
     elseif ($metodo === "POST") {
 
         $dados = json_decode(file_get_contents("php://input"), true);
@@ -89,7 +109,9 @@ try {
         ]);
     }
 
+    // ==========================================
     // EDITAR PACOTE
+    // ==========================================
     elseif ($metodo === "PUT") {
 
         $id = $_GET["id"] ?? null;
@@ -164,7 +186,9 @@ try {
         ]);
     }
 
+    // ==========================================
     // EXCLUIR PACOTE
+    // ==========================================
     elseif ($metodo === "DELETE") {
 
         $id = $_GET["id"] ?? null;
@@ -196,8 +220,13 @@ try {
         ]);
     }
 
+    // ==========================================
+    // MÉTODO NÃO PERMITIDO
+    // ==========================================
     else {
+
         http_response_code(405);
+
         echo json_encode([
             "erro" => "Método não permitido."
         ]);
@@ -211,4 +240,3 @@ try {
         "erro" => "Erro ao executar operação no banco de dados."
     ]);
 }
-

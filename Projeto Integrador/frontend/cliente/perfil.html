@@ -13,6 +13,7 @@
 
 <body class="painel-cliente">
 
+    <!-- CABEÇALHO -->
     <header class="cabecalho">
 
         <a href="../index.html" class="logo">
@@ -30,6 +31,7 @@
 
     <main>
 
+        <!-- APRESENTAÇÃO -->
         <section class="painel-boas-vindas">
 
             <p>MINHA CONTA</p>
@@ -43,34 +45,74 @@
 
         </section>
 
+        <!-- FORMULÁRIO DO PERFIL -->
         <section class="painel-opcoes">
 
             <h2>Minhas informações</h2>
 
             <div class="painel-card">
 
-                <p><strong>Nome completo:</strong></p>
-                <p id="perfil-nome">Carregando...</p>
+                <form id="form-perfil">
 
-                <br>
+                    <label for="editar-nome">
+                        Nome completo:
+                    </label>
 
-                <p><strong>E-mail:</strong></p>
-                <p id="perfil-email">Carregando...</p>
+                    <input
+                        type="text"
+                        id="editar-nome"
+                        placeholder="Digite seu nome completo"
+                        required
+                    >
 
-                <br>
+                    <br><br>
 
-                <p><strong>Telefone:</strong></p>
-                <p id="perfil-telefone">Carregando...</p>
+                    <label for="editar-email">
+                        E-mail:
+                    </label>
 
-                <br>
+                    <input
+                        type="email"
+                        id="editar-email"
+                        placeholder="Digite seu e-mail"
+                        required
+                    >
 
-                <p><strong>Tipo de conta:</strong></p>
-                <p id="perfil-tipo">Carregando...</p>
+                    <br><br>
+
+                    <label for="editar-telefone">
+                        Telefone:
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="editar-telefone"
+                        placeholder="Digite seu telefone"
+                    >
+
+                    <br><br>
+
+                    <p><strong>Tipo de conta:</strong></p>
+
+                    <p id="perfil-tipo">
+                        Carregando...
+                    </p>
+
+                    <br>
+
+                    <button type="submit" class="botao-principal">
+                        Salvar alterações
+                    </button>
+
+                    <p id="mensagem-perfil"></p>
+
+                </form>
 
             </div>
 
         </section>
 
+        <!-- CONVITE -->
         <section class="painel-convite">
 
             <h2>Seus dados, suas viagens.</h2>
@@ -88,62 +130,135 @@
 
     </main>
 
+    <!-- RODAPÉ -->
     <footer>
+
         <p>© 2026 World Explorer. Todos os direitos reservados.</p>
+
     </footer>
-    
 
-<script>
+    <!-- JAVASCRIPT -->
+    <script>
 
-// CARREGAR DADOS DO PERFIL
-async function carregarPerfil() {
+        const API_PERFIL = "http://127.0.0.1:8000/api/perfil.php";
 
-    try {
+        const API_ATUALIZAR =
+            "http://127.0.0.1:8000/api/atualizar_perfil.php";
 
-        const resposta = await fetch(
-            "http://127.0.0.1:8000/api/perfil.php",
-            {
-                credentials: "include"
+        const formulario = document.getElementById("form-perfil");
+
+        const mensagem = document.getElementById("mensagem-perfil");
+
+        // CARREGAR DADOS DO PERFIL
+        async function carregarPerfil() {
+
+            try {
+
+                const resposta = await fetch(API_PERFIL, {
+                    method: "GET",
+                    credentials: "include"
+                });
+
+                const dados = await resposta.json();
+
+                if (!resposta.ok) {
+
+                    window.location.href = "../autenticacao/login.html";
+
+                    return;
+
+                }
+
+                const usuario = dados.usuario;
+
+                document.getElementById("editar-nome").value =
+                    usuario.nome || "";
+
+                document.getElementById("editar-email").value =
+                    usuario.email || "";
+
+                document.getElementById("editar-telefone").value =
+                    usuario.telefone || "";
+
+                document.getElementById("perfil-tipo").textContent =
+                    usuario.tipo === "admin"
+                        ? "Administrador"
+                        : "Cliente";
+
+            } catch (erro) {
+
+                console.error("Erro ao carregar perfil:", erro);
+
+                mensagem.textContent =
+                    "Não foi possível carregar os dados do perfil.";
+
             }
-        );
 
-        const dados = await resposta.json();
-
-        if (!resposta.ok) {
-            window.location.href = "../autenticacao/login.html";
-            return;
         }
 
-        const usuario = dados.usuario;
+        // ATUALIZAR DADOS DO PERFIL
+        formulario.addEventListener("submit", async function(event) {
 
-        document.getElementById("perfil-nome").textContent =
-            usuario.nome;
+            event.preventDefault();
 
-        document.getElementById("perfil-email").textContent =
-            usuario.email;
+            mensagem.textContent = "Salvando alterações...";
 
-        document.getElementById("perfil-telefone").textContent =
-            usuario.telefone || "Não informado";
+            const dados = {
 
-        document.getElementById("perfil-tipo").textContent =
-            usuario.tipo === "admin" ? "Administrador" : "Cliente";
+                nome: document.getElementById("editar-nome").value.trim(),
 
-    } catch (erro) {
+                email: document.getElementById("editar-email").value.trim(),
 
-        console.error(erro);
+                telefone: document.getElementById("editar-telefone").value.trim()
 
-        document.getElementById("perfil-nome").textContent =
-            "Não foi possível carregar os dados.";
+            };
 
-    }
+            try {
 
-}
+                const resposta = await fetch(API_ATUALIZAR, {
 
-carregarPerfil();
+                    method: "PUT",
 
-</script>
-</body>
-</html>
+                    credentials: "include",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(dados)
+
+                });
+
+                const resultado = await resposta.json();
+
+                if (!resposta.ok) {
+
+                    throw new Error(
+                        resultado.erro || "Não foi possível atualizar o perfil."
+                    );
+
+                }
+
+                mensagem.textContent =
+                    resultado.mensagem || "Perfil atualizado com sucesso!";
+
+                // ATUALIZAR OS DADOS EXIBIDOS
+                await carregarPerfil();
+
+            } catch (erro) {
+
+                console.error("Erro ao atualizar perfil:", erro);
+
+                mensagem.textContent = erro.message;
+
+            }
+
+        });
+
+        // INICIAR PÁGINA
+        carregarPerfil();
+
+    </script>
 
 </body>
 </html>

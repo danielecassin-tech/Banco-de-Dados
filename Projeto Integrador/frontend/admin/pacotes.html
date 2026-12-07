@@ -6,6 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description" content="Gerenciamento de pacotes da World Explorer.">
+
     <title>Gerenciar Pacotes | World Explorer</title>
 
     <link rel="stylesheet" href="../css/style.css">
@@ -13,6 +15,7 @@
 
 <body class="painel-admin">
 
+    <!-- CABEÇALHO -->
     <header class="cabecalho">
 
         <a href="../index.html" class="logo">
@@ -34,6 +37,7 @@
 
     <main>
 
+        <!-- APRESENTAÇÃO -->
         <section class="admin-boas-vindas">
 
             <p>ÁREA ADMINISTRATIVA</p>
@@ -41,18 +45,20 @@
             <h1>Gerenciamento de pacotes</h1>
 
             <p>
-                Cadastre, consulte, edite e exclua os pacotes
-                turísticos da World Explorer.
+                Cadastre, consulte, edite e exclua os pacotes turísticos
+                da World Explorer.
             </p>
 
         </section>
 
+        <!-- CONTEÚDO ADMINISTRATIVO -->
         <section class="admin-conteudo">
 
-            <h2>Cadastrar pacote</h2>
+            <h2 id="titulo-formulario">Cadastrar pacote</h2>
 
-            <p id="mensagem-pacotes"></p>
+            <p id="mensagem-pacotes" role="status"></p>
 
+            <!-- FORMULÁRIO -->
             <form id="form-pacote">
 
                 <input type="hidden" id="pacote-id">
@@ -91,6 +97,7 @@
                     id="duracao"
                     placeholder="Duração em dias"
                     min="1"
+                    step="1"
                     required
                 >
 
@@ -100,23 +107,47 @@
                     placeholder="Link da imagem"
                 >
 
-                <button type="submit">
+                <!-- DESTAQUE NA PÁGINA INICIAL -->
+                <label class="campo-destaque">
+                    <input
+                        type="checkbox"
+                        id="destaque"
+                    >
+
+                    Exibir este pacote na página inicial
+                </label>
+
+                <button type="submit" id="botao-salvar">
                     Salvar pacote
+                </button>
+
+                <button
+                    type="button"
+                    id="botao-cancelar"
+                    hidden
+                >
+                    Cancelar edição
                 </button>
 
             </form>
 
+            <!-- LISTA DE PACOTES -->
             <h2>Pacotes cadastrados</h2>
 
-            <div id="lista-pacotes"></div>
+            <div id="lista-pacotes">
+                <p>Carregando pacotes...</p>
+            </div>
 
         </section>
 
     </main>
 
+    <!-- RODAPÉ -->
     <footer>
         <p>© 2026 World Explorer. Todos os direitos reservados.</p>
     </footer>
+
+    <script src="../js/admin/pacotes.js"></script>
 
 </body>
 </html>

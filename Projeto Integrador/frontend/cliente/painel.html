@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Área do cliente World Explorer.">
 
     <title>Minha conta | World Explorer</title>
 
@@ -13,7 +14,6 @@
 
 <body class="painel-cliente">
 
-    <!-- CABEÇALHO -->
     <header class="cabecalho">
 
         <a href="../index.html" class="logo">
@@ -34,21 +34,21 @@
 
     <main>
 
-        <!-- BOAS-VINDAS -->
         <section class="painel-boas-vindas">
 
             <p>ÁREA DO CLIENTE</p>
 
-            <h1 id="mensagem-boas-vindas">Bem-vindo à sua área de viagens!</h1>
+            <h1 id="mensagem-boas-vindas">
+                Bem-vindo à sua área de viagens!
+            </h1>
 
             <p>
-                Aqui você acompanha suas reservas e organiza
+                Explore nossos pacotes, consulte seu perfil e organize
                 suas próximas experiências pelo mundo.
             </p>
 
         </section>
 
-        <!-- OPÇÕES DO CLIENTE -->
         <section class="painel-opcoes">
 
             <h2>Minha conta</h2>
@@ -56,38 +56,41 @@
             <div class="painel-grid">
 
                 <article class="painel-card">
-                    <div class="painel-icone">✈️</div>
-                    <h3>Minhas reservas</h3>
-                    <p>Consulte e acompanhe suas solicitações de viagem.</p>
-                    <a href="#">Acessar reservas</a>
-                </article>
 
-                <article class="painel-card">
                     <div class="painel-icone">🌎</div>
+
                     <h3>Meus pacotes</h3>
-                    <p>Explore os pacotes disponíveis para sua próxima aventura.</p>
-                    <a href="../pacotes.html">Explorar pacotes</a>
+
+                    <p>
+                        Explore os pacotes disponíveis para sua próxima aventura.
+                    </p>
+
+                    <a href="../pacotes.html">
+                        Explorar pacotes
+                    </a>
+
                 </article>
 
                 <article class="painel-card">
-                    <div class="painel-icone">❤️</div>
-                    <h3>Destinos favoritos</h3>
-                    <p>Consulte os lugares que deseja conhecer.</p>
-                    <a href="../destinos.html">Ver destinos</a>
-                </article>
 
-                <article class="painel-card">
                     <div class="painel-icone">👤</div>
+
                     <h3>Meu perfil</h3>
-                    <p>Consulte e atualize suas informações pessoais.</p>
-                    <a href="#">Meu perfil</a>
+
+                    <p>
+                        Consulte e atualize suas informações pessoais.
+                    </p>
+
+                    <a href="perfil.html">
+                        Meu perfil
+                    </a>
+
                 </article>
 
             </div>
 
         </section>
 
-        <!-- CONVITE -->
         <section class="painel-convite">
 
             <h2>O mundo tem muito a oferecer.</h2>
@@ -109,83 +112,7 @@
         <p>© 2026 World Explorer. Todos os direitos reservados.</p>
     </footer>
 
-    <!-- ENCERRAR SESSÃO -->
-    <script>
-
-        const botaoSair = document.getElementById("botao-sair");
-
-        // CARREGAR NOME DO CLIENTE
-async function carregarDadosCliente() {
-
-    try {
-
-        const resposta = await fetch(
-            "http://127.0.0.1:8000/api/verificar_sessao.php",
-            {
-                credentials: "include"
-            }
-        );
-
-        if (!resposta.ok) {
-            window.location.href = "../autenticacao/login.html";
-            return;
-        }
-
-        const dados = await resposta.json();
-
-        if (dados.usuario.tipo !== "cliente") {
-            window.location.href = "../admin/dashboard.html";
-            return;
-        }
-
-        document.getElementById("mensagem-boas-vindas").textContent =
-            `Bem-vindo(a), ${dados.usuario.nome}!`;
-
-    } catch (erro) {
-
-        console.error(erro);
-        alert("Não foi possível carregar os dados da sua conta.");
-
-    }
-
-}
-
-carregarDadosCliente();
-
-        botaoSair.addEventListener("click", async function () {
-
-            try {
-
-                const resposta = await fetch(
-                    "http://127.0.0.1:8000/api/logout.php",
-                    {
-                        method: "POST",
-                        credentials: "include"
-                    }
-                );
-
-                if (resposta.ok) {
-
-                    window.location.href = "../autenticacao/login.html";
-
-                } else {
-
-                    alert("Não foi possível sair da conta.");
-
-                }
-
-            } catch (erro) {
-
-                console.error(erro);
-                alert("Erro ao conectar com o servidor.");
-
-            }
-
-        });
-
-    </script>
+    <script src="../js/cliente/painel.js"></script>
 
 </body>
 </html>
-
-
