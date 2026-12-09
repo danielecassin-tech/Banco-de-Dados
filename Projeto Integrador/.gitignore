@@ -1,0 +1,14 @@
+# Credenciais privadas
+.env
+.env.*
+!.env.example
+
+# Dependências
+node_modules/
+
+# Arquivos temporários
+*.log
+
+# Configurações pessoais
+.vscode/
+

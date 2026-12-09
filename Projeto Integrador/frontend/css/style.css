@@ -1390,3 +1390,57 @@ footer p {
         font-size: 27px;
     }
 }
+
+
+/* CARDS DOS PACOTES CARREGADOS PELO JAVASCRIPT */
+
+.card-pacote {
+    flex: 1 1 280px;
+    max-width: 350px;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(16, 36, 61, 0.08);
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-pacote:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(16, 36, 61, 0.14);
+}
+
+.card-pacote .imagem-pacote {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-pacote h3 {
+    color: #10243d;
+    font-size: 22px;
+    padding: 22px 22px 10px;
+}
+
+.card-pacote p {
+    color: #737d8b;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 0 22px;
+    margin-bottom: 12px;
+}
+
+.card-pacote p:last-child {
+    padding-bottom: 18px;
+}
+
+@media (max-width: 650px) {
+    .card-pacote {
+        max-width: 100%;
+    }
+
+    .card-pacote .imagem-pacote {
+        height: 210px;
+    }
+}

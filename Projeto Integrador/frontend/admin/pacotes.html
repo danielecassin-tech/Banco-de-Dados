@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Gerenciamento de pacotes da World Explorer.">
+
+    <title>Gerenciar Pacotes | World Explorer</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="painel-admin">
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+
+        <a href="../index.html" class="logo">
+            WORLD <span>EXPLORER</span>
+        </a>
+
+        <nav>
+            <a href="dashboard.html">Painel administrativo</a>
+            <a href="destinos.html">Gerenciar destinos</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="pacotes.html">Pacotes</a>
+        </nav>
+
+        <a href="../autenticacao/login.html" class="botao-nav">
+            Sair da conta
+        </a>
+
+    </header>
+
+    <main>
+
+        <!-- APRESENTAÇÃO -->
+        <section class="admin-boas-vindas">
+
+            <p>ÁREA ADMINISTRATIVA</p>
+
+            <h1>Gerenciamento de pacotes</h1>
+
+            <p>
+                Cadastre, consulte, edite e exclua os pacotes turísticos
+                da World Explorer.
+            </p>
+
+        </section>
+
+        <!-- CONTEÚDO ADMINISTRATIVO -->
+        <section class="admin-conteudo">
+
+            <h2 id="titulo-formulario">Cadastrar pacote</h2>
+
+            <p id="mensagem-pacotes" role="status"></p>
+
+            <!-- FORMULÁRIO -->
+            <form id="form-pacote">
+
+                <input type="hidden" id="pacote-id">
+
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Nome do pacote"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="destino"
+                    placeholder="Destino"
+                    required
+                >
+
+                <textarea
+                    id="descricao"
+                    placeholder="Descrição do pacote"
+                    required
+                ></textarea>
+
+                <input
+                    type="number"
+                    id="preco"
+                    placeholder="Preço"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="duracao"
+                    placeholder="Duração em dias"
+                    min="1"
+                    step="1"
+                    required
+                >
+
+                <input
+                    type="url"
+                    id="imagem"
+                    placeholder="Link da imagem"
+                >
+
+                <!-- DESTAQUE NA PÁGINA INICIAL -->
+                <label class="campo-destaque">
+                    <input
+                        type="checkbox"
+                        id="destaque"
+                    >
+
+                    Exibir este pacote na página inicial
+                </label>
+
+                <button type="submit" id="botao-salvar">
+                    Salvar pacote
+                </button>
+
+                <button
+                    type="button"
+                    id="botao-cancelar"
+                    hidden
+                >
+                    Cancelar edição
+                </button>
+
+            </form>
+
+            <!-- LISTA DE PACOTES -->
+            <h2>Pacotes cadastrados</h2>
+
+            <div id="lista-pacotes">
+                <p>Carregando pacotes...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>© 2026 World Explorer. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="../js/admin/pacotes.js"></script>
+
+</body>
+</html>

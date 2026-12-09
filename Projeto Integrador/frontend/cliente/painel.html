@@ -5,6 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Área do cliente World Explorer.">
 
     <title>Minha conta | World Explorer</title>
 
@@ -13,7 +14,6 @@
 
 <body class="painel-cliente">
 
-    <!-- CABEÇALHO -->
     <header class="cabecalho">
 
         <a href="../index.html" class="logo">
@@ -34,7 +34,6 @@
 
     <main>
 
-        <!-- BOAS-VINDAS -->
         <section class="painel-boas-vindas">
 
             <p>ÁREA DO CLIENTE</p>
@@ -44,20 +43,18 @@
             </h1>
 
             <p>
-                Aqui você acompanha suas reservas e organiza
+                Explore nossos pacotes, consulte seu perfil e organize
                 suas próximas experiências pelo mundo.
             </p>
 
         </section>
 
-        <!-- OPÇÕES DO CLIENTE -->
         <section class="painel-opcoes">
 
             <h2>Minha conta</h2>
 
             <div class="painel-grid">
 
-                <!-- RESERVAS -->
                 <article class="painel-card">
 
                     <div class="painel-icone">✈️</div>
@@ -68,11 +65,10 @@
                         Consulte e acompanhe suas solicitações de viagem.
                     </p>
 
-                    <a href="#">Acessar reservas</a>
+                    <a href="reservas.html">Acessar reservas</a>
 
                 </article>
 
-                <!-- PACOTES -->
                 <article class="painel-card">
 
                     <div class="painel-icone">🌎</div>
@@ -87,7 +83,6 @@
 
                 </article>
 
-                <!-- FAVORITOS -->
                 <article class="painel-card">
 
                     <div class="painel-icone">❤️</div>
@@ -102,7 +97,6 @@
 
                 </article>
 
-                <!-- PERFIL -->
                 <article class="painel-card">
 
                     <div class="painel-icone">👤</div>
@@ -113,7 +107,7 @@
                         Consulte e atualize suas informações pessoais.
                     </p>
 
-                    <a href="#">Meu perfil</a>
+                    <a href="perfil.html">Meu perfil</a>
 
                 </article>
 
@@ -121,7 +115,6 @@
 
         </section>
 
-        <!-- CONVITE -->
         <section class="painel-convite">
 
             <h2>O mundo tem muito a oferecer.</h2>
@@ -139,14 +132,10 @@
 
     </main>
 
-    <!-- RODAPÉ -->
     <footer>
-
         <p>© 2026 World Explorer. Todos os direitos reservados.</p>
-
     </footer>
 
-    <!-- VERIFICAÇÃO DA SESSÃO E LOGOUT -->
     <script>
 
         const API_SESSAO =
@@ -161,8 +150,6 @@
         const botaoSair =
             document.getElementById("botao-sair");
 
-
-        // VERIFICAR USUÁRIO LOGADO
         async function carregarDadosCliente() {
 
             try {
@@ -177,29 +164,20 @@
                 console.log("Dados da sessão:", dados);
 
                 if (!resposta.ok || !dados.usuario) {
-
                     window.location.href = "../autenticacao/login.html";
                     return;
-
                 }
 
-                // REDIRECIONAR ADMINISTRADOR
                 if (dados.usuario.tipo === "admin") {
-
                     window.location.href = "../admin/dashboard.html";
                     return;
-
                 }
 
-                // PERMITIR SOMENTE CLIENTES
                 if (dados.usuario.tipo !== "cliente") {
-
                     window.location.href = "../autenticacao/login.html";
                     return;
-
                 }
 
-                // MOSTRAR NOME DO CLIENTE
                 mensagemBoasVindas.textContent =
                     `Bem-vindo(a), ${dados.usuario.nome}!`;
 
@@ -214,18 +192,13 @@
 
         }
 
-
-        // ENCERRAR SESSÃO
         botaoSair.addEventListener("click", async function () {
 
             try {
 
                 const resposta = await fetch(API_LOGOUT, {
-
                     method: "POST",
-
                     credentials: "include"
-
                 });
 
                 if (resposta.ok) {
@@ -248,11 +221,10 @@
 
         });
 
-
-        // INICIAR
         carregarDadosCliente();
 
     </script>
 
 </body>
 </html>
+

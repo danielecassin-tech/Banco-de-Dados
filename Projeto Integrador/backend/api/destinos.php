@@ -1,10 +1,10 @@
+
 <?php
 
 session_start();
 
 require_once __DIR__ . "/../config/conexao.php";
 
-// PERMISSÕES DE ACESSO
 header("Access-Control-Allow-Origin: http://127.0.0.1:5501");
 header("Access-Control-Allow-Credentials: true");
 header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] === "OPTIONS") {
     exit;
 }
 
-// IMAGENS PADRÃO DOS DESTINOS
+// IMAGENS PADRÃO
 function imagemPadrao($nome) {
 
     $nome = strtolower($nome);
@@ -38,7 +38,7 @@ function imagemPadrao($nome) {
 
 $metodo = $_SERVER["REQUEST_METHOD"];
 
-// VERIFICAR SE O USUÁRIO É ADMINISTRADOR
+// VERIFICAR PERMISSÃO DE ADMINISTRADOR
 if (in_array($metodo, ["POST", "PUT", "DELETE"])) {
 
     if (
@@ -58,11 +58,12 @@ if (in_array($metodo, ["POST", "PUT", "DELETE"])) {
 
 try {
 
-    // READ - LISTAR DESTINOS
+    // LISTAR DESTINOS
     if ($metodo === "GET") {
 
-        $sql = "SELECT * FROM destinos ORDER BY id";
-        $consulta = $pdo->query($sql);
+        $consulta = $pdo->query(
+            "SELECT * FROM destinos ORDER BY id"
+        );
 
         $destinos = $consulta->fetchAll(PDO::FETCH_ASSOC);
 
@@ -77,7 +78,7 @@ try {
         echo json_encode($destinos);
     }
 
-    // CREATE - CADASTRAR DESTINO
+    // CADASTRAR DESTINO
     elseif ($metodo === "POST") {
 
         $dados = json_decode(file_get_contents("php://input"), true);
@@ -89,15 +90,29 @@ try {
             empty($dados["cidade"])
         ) {
             http_response_code(400);
+
             echo json_encode([
                 "erro" => "Nome, país e cidade são obrigatórios."
             ]);
+
             exit;
         }
 
-        $imagem = !empty($dados["imagem"])
-            ? $dados["imagem"]
-            : imagemPadrao($dados["nome"]);
+        $imagem = trim($dados["imagem"] ?? "");
+
+        if ($imagem === "") {
+            $imagem = imagemPadrao($dados["nome"]);
+        }
+
+        if ($imagem !== "" && !filter_var($imagem, FILTER_VALIDATE_URL)) {
+            http_response_code(400);
+
+            echo json_encode([
+                "erro" => "Informe um link válido para a imagem."
+            ]);
+
+            exit;
+        }
 
         $sql = "INSERT INTO destinos
         (nome, pais, cidade, descricao, tipo, preco_medio, imagem)
@@ -125,16 +140,18 @@ try {
         ]);
     }
 
-    // UPDATE - ATUALIZAR DESTINO
+    // EDITAR DESTINO
     elseif ($metodo === "PUT") {
 
         $id = $_GET["id"] ?? null;
 
         if (!$id || !filter_var($id, FILTER_VALIDATE_INT)) {
             http_response_code(400);
+
             echo json_encode([
                 "erro" => "Informe um ID válido."
             ]);
+
             exit;
         }
 
@@ -147,15 +164,29 @@ try {
             empty($dados["cidade"])
         ) {
             http_response_code(400);
+
             echo json_encode([
                 "erro" => "Nome, país e cidade são obrigatórios."
             ]);
+
             exit;
         }
 
-        $imagem = !empty($dados["imagem"])
-            ? $dados["imagem"]
-            : imagemPadrao($dados["nome"]);
+        $imagem = trim($dados["imagem"] ?? "");
+
+        if ($imagem === "") {
+            $imagem = imagemPadrao($dados["nome"]);
+        }
+
+        if ($imagem !== "" && !filter_var($imagem, FILTER_VALIDATE_URL)) {
+            http_response_code(400);
+
+            echo json_encode([
+                "erro" => "Informe um link válido para a imagem."
+            ]);
+
+            exit;
+        }
 
         $sql = "UPDATE destinos SET
             nome = :nome,
@@ -180,21 +211,20 @@ try {
             ":id" => $id
         ]);
 
-        if ($consulta->rowCount() === 0) {
+        $verifica = $pdo->prepare(
+            "SELECT id FROM destinos WHERE id = :id"
+        );
 
-            $verifica = $pdo->prepare(
-                "SELECT id FROM destinos WHERE id = :id"
-            );
+        $verifica->execute([":id" => $id]);
 
-            $verifica->execute([":id" => $id]);
+        if (!$verifica->fetch()) {
+            http_response_code(404);
 
-            if (!$verifica->fetch()) {
-                http_response_code(404);
-                echo json_encode([
-                    "erro" => "Destino não encontrado."
-                ]);
-                exit;
-            }
+            echo json_encode([
+                "erro" => "Destino não encontrado."
+            ]);
+
+            exit;
         }
 
         echo json_encode([
@@ -202,28 +232,36 @@ try {
         ]);
     }
 
-    // DELETE - EXCLUIR DESTINO
+    // EXCLUIR DESTINO
     elseif ($metodo === "DELETE") {
 
         $id = $_GET["id"] ?? null;
 
         if (!$id || !filter_var($id, FILTER_VALIDATE_INT)) {
             http_response_code(400);
+
             echo json_encode([
                 "erro" => "Informe um ID válido."
             ]);
+
             exit;
         }
 
-        $sql = "DELETE FROM destinos WHERE id = :id";
-        $consulta = $pdo->prepare($sql);
-        $consulta->execute([":id" => $id]);
+        $consulta = $pdo->prepare(
+            "DELETE FROM destinos WHERE id = :id"
+        );
+
+        $consulta->execute([
+            ":id" => $id
+        ]);
 
         if ($consulta->rowCount() === 0) {
             http_response_code(404);
+
             echo json_encode([
                 "erro" => "Destino não encontrado."
             ]);
+
             exit;
         }
 
@@ -232,9 +270,7 @@ try {
         ]);
     }
 
-    // MÉTODO NÃO PERMITIDO
     else {
-
         http_response_code(405);
 
         echo json_encode([
@@ -250,4 +286,3 @@ try {
         "erro" => "Erro ao executar operação no banco de dados."
     ]);
 }
-

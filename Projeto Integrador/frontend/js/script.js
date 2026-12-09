@@ -188,3 +188,63 @@ pesquisa.addEventListener("input", function() {
 
 // INICIAR
 carregarDestinos();
+
+
+// ATUALIZAR DADOS DO PERFIL
+document.getElementById("form-perfil").addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const mensagem = document.getElementById("mensagem-perfil");
+
+    const dados = {
+        nome: document.getElementById("editar-nome").value.trim(),
+        email: document.getElementById("editar-email").value.trim(),
+        telefone: document.getElementById("editar-telefone").value.trim()
+    };
+
+    try {
+
+        mensagem.textContent = "Salvando alterações...";
+
+        const resposta = await fetch(
+            "http://127.0.0.1:8000/api/atualizar_perfil.php",
+            {
+                method: "PUT",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(dados)
+            }
+        );
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok) {
+            mensagem.textContent =
+                resultado.erro || "Não foi possível atualizar o perfil.";
+            return;
+        }
+
+        mensagem.textContent = "Perfil atualizado com sucesso!";
+
+        document.getElementById("editar-nome").value =
+            resultado.usuario.nome;
+
+        document.getElementById("editar-email").value =
+            resultado.usuario.email;
+
+        document.getElementById("editar-telefone").value =
+            resultado.usuario.telefone || "";
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        mensagem.textContent =
+            "Erro ao conectar com o servidor.";
+
+    }
+
+});

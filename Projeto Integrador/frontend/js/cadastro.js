@@ -1,4 +1,6 @@
+
 const API_CADASTRO = "http://127.0.0.1:8000/api/cadastro.php";
+
 const formulario = document.getElementById("form-cadastro");
 const mensagem = document.getElementById("mensagem-cadastro");
 
@@ -12,6 +14,11 @@ formulario.addEventListener("submit", async function (event) {
     const senha = document.getElementById("senha-cadastro").value;
     const confirmarSenha = document.getElementById("confirmar-senha").value;
 
+    if (!nome || !email || !telefone || !senha || !confirmarSenha) {
+        mensagem.textContent = "Preencha todos os campos.";
+        return;
+    }
+
     if (senha !== confirmarSenha) {
         mensagem.textContent = "As senhas não coincidem.";
         return;
@@ -22,40 +29,38 @@ formulario.addEventListener("submit", async function (event) {
         mensagem.textContent = "Realizando cadastro...";
 
         const resposta = await fetch(API_CADASTRO, {
-
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json"
             },
-
             body: JSON.stringify({
                 nome: nome,
                 email: email,
                 telefone: telefone,
                 senha: senha
             })
-
         });
 
         const dados = await resposta.json();
 
         if (!resposta.ok) {
-            mensagem.textContent = dados.erro || "Não foi possível realizar o cadastro.";
+            mensagem.textContent =
+                dados.erro || "Não foi possível realizar o cadastro.";
             return;
         }
 
-        mensagem.textContent = "Cadastro realizado com sucesso! Redirecionando...";
+        mensagem.textContent =
+            "Cadastro realizado com sucesso! Redirecionando...";
 
         formulario.reset();
 
-        setTimeout(() => {
-           window.location.href = "../autenticacao/login.html";
+        setTimeout(function () {
+            window.location.href = "../autenticacao/login.html";
         }, 1500);
 
     } catch (erro) {
 
-        console.error(erro);
+        console.error("Erro ao realizar cadastro:", erro);
 
         mensagem.textContent = "Erro ao conectar com o servidor.";
 

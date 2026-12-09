@@ -4,7 +4,7 @@
 require_once __DIR__ . "/../config/conexao.php";
 
 // CONFIGURAÇÕES
-header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Origin: http://127.0.0.1:5501");
 header("Access-Control-Allow-Methods: POST, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type");
 header("Content-Type: application/json; charset=UTF-8");
@@ -41,6 +41,7 @@ try {
         exit;
     }
 
+    // RECEBER CAMPOS
     $nome = trim($dados["nome"] ?? "");
     $email = trim($dados["email"] ?? "");
     $telefone = trim($dados["telefone"] ?? "");
@@ -48,9 +49,10 @@ try {
 
     // VALIDAR CAMPOS
     if (
-        empty($nome) ||
-        empty($email) ||
-        empty($senha)
+        $nome === "" ||
+        $email === "" ||
+        $telefone === "" ||
+        $senha === ""
     ) {
         http_response_code(400);
 
@@ -83,10 +85,10 @@ try {
         exit;
     }
 
-    // PROTEGER SENHA
+    // CRIPTOGRAFAR SENHA
     $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
 
-    // CADASTRAR SEM PERMITIR ESCOLHA DE ADMIN
+    // CADASTRAR COMO CLIENTE
     $sql = "INSERT INTO usuarios
         (nome, email, telefone, senha, tipo)
         VALUES
@@ -104,6 +106,7 @@ try {
 
     $id = $consulta->fetchColumn();
 
+    // RESPOSTA DE SUCESSO
     http_response_code(201);
 
     echo json_encode([
@@ -124,9 +127,14 @@ try {
         exit;
     }
 
+    // ERRO NO BANCO DE DADOS
+    error_log("Erro no cadastro: " . $e->getMessage());
+
     http_response_code(500);
 
     echo json_encode([
         "erro" => "Erro ao realizar cadastro."
     ]);
+
 }
+

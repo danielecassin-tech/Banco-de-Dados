@@ -3,31 +3,51 @@
 
 session_start();
 
+// CONFIGURAÇÕES
 header("Access-Control-Allow-Origin: http://127.0.0.1:5501");
 header("Access-Control-Allow-Credentials: true");
+header("Access-Control-Allow-Methods: GET, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type");
 header("Content-Type: application/json; charset=UTF-8");
 
+// REQUISIÇÃO OPTIONS
+if ($_SERVER["REQUEST_METHOD"] === "OPTIONS") {
+    http_response_code(204);
+    exit;
+}
+
+// PERMITIR SOMENTE GET
 if ($_SERVER["REQUEST_METHOD"] !== "GET") {
     http_response_code(405);
-    echo json_encode(["mensagem" => "Método não permitido."]);
+    echo json_encode([
+        "mensagem" => "Método não permitido."
+    ]);
     exit;
 }
 
-// Verificar autenticação
-if (!isset($_SESSION["usuario_id"])) {
+// VERIFICAR AUTENTICAÇÃO
+if (
+    !isset($_SESSION["usuario_id"]) ||
+    !isset($_SESSION["usuario_tipo"])
+) {
     http_response_code(401);
-    echo json_encode(["mensagem" => "Faça login para continuar."]);
+    echo json_encode([
+        "mensagem" => "Faça login para continuar."
+    ]);
     exit;
 }
 
-// Verificar se é administrador
+// VERIFICAR SE É ADMINISTRADOR
 if ($_SESSION["usuario_tipo"] !== "admin") {
     http_response_code(403);
-    echo json_encode(["mensagem" => "Acesso permitido somente para administradores."]);
+    echo json_encode([
+        "mensagem" => "Acesso permitido somente para administradores."
+    ]);
     exit;
 }
 
-require_once "../config/conexao.php";
+// CONEXÃO COM O BANCO
+require_once __DIR__ . "/../config/conexao.php";
 
 try {
 

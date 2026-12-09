@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore os pacotes de viagem da World Explorer.">
 
     <title>Pacotes | World Explorer</title>
 
@@ -28,15 +31,8 @@
         </nav>
 
         <div class="botoes-conta">
-
-            <a href="autenticacao/login.html" class="botao-nav">
-                Entrar
-            </a>
-
-            <a href="cliente/cadastro.html" class="botao-nav">
-                Criar conta
-            </a>
-
+            <a href="autenticacao/login.html" class="botao-nav">Entrar</a>
+            <a href="cliente/cadastro.html" class="botao-nav">Criar conta</a>
         </div>
 
     </header>
@@ -46,95 +42,29 @@
         <!-- APRESENTAÇÃO -->
         <section class="pacotes-hero">
 
-            <h1>Encontre sua próxima viagem</h1>
+            <p class="subtitulo">EXPERIÊNCIAS EXCLUSIVAS</p>
+
+            <h1>Descubra seu próximo destino.</h1>
 
             <p>
-                Experiências especiais para descobrir novos lugares
-                e viver momentos inesquecíveis.
+                Encontre experiências especiais e escolha o pacote
+                ideal para sua próxima aventura.
             </p>
 
         </section>
 
-        <!-- PACOTES -->
-        <section class="pacotes">
+        <!-- LISTA DE PACOTES -->
+        <section class="pacotes-secao">
 
-            <h2>Nossos pacotes de viagem</h2>
+            <div class="destaques-titulo">
+                <p class="subtitulo">WORLD EXPLORER</p>
+                <h2>Nossos pacotes de viagem</h2>
+                <p>Confira as opções disponíveis para viajar.</p>
+            </div>
 
-            <p class="subtitulo">
-                Escolha seu próximo destino e comece a planejar sua aventura.
-            </p>
+            <p id="mensagem-pacotes">Carregando pacotes...</p>
 
-            <div class="pacotes-container">
-
-                <article class="pacote-card">
-
-                    <img src="imagens/Rio de Janeiro.jpg" alt="Rio de Janeiro">
-
-                    <div class="pacote-conteudo">
-
-                        <span>Brasil</span>
-
-                        <h3>Encantos do Rio de Janeiro</h3>
-
-                        <p>
-                            Conheça praias, paisagens e pontos turísticos
-                            de uma das cidades mais famosas do Brasil.
-                        </p>
-
-                        <a href="contato.html" class="botao-pacote">
-                            Tenho interesse
-                        </a>
-
-                    </div>
-
-                </article>
-
-                <article class="pacote-card">
-
-                    <img src="imagens/paris.jpg" alt="Paris">
-
-                    <div class="pacote-conteudo">
-
-                        <span>França</span>
-
-                        <h3>Uma viagem por Paris</h3>
-
-                        <p>
-                            Explore a arquitetura, a cultura e os lugares
-                            encantadores da capital francesa.
-                        </p>
-
-                        <a href="contato.html" class="botao-pacote">
-                            Tenho interesse
-                        </a>
-
-                    </div>
-
-                </article>
-
-                <article class="pacote-card">
-
-                    <img src="imagens/disney.jpg" alt="Disney">
-
-                    <div class="pacote-conteudo">
-
-                        <span>Estados Unidos</span>
-
-                        <h3>Magia de Orlando</h3>
-
-                        <p>
-                            Descubra parques temáticos e atrações para
-                            uma experiência cheia de diversão.
-                        </p>
-
-                        <a href="contato.html" class="botao-pacote">
-                            Tenho interesse
-                        </a>
-
-                    </div>
-
-                </article>
-
+            <div class="pacotes-container" id="lista-pacotes">
             </div>
 
         </section>
@@ -146,6 +76,7 @@
         <p>© 2026 World Explorer. Todos os direitos reservados.</p>
     </footer>
 
+    <script src="js/pacotes.js"></script>
+
 </body>
 </html>
-
