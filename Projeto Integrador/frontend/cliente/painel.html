@@ -39,7 +39,9 @@
 
             <p>ÁREA DO CLIENTE</p>
 
-            <h1 id="mensagem-boas-vindas">Bem-vindo à sua área de viagens!</h1>
+            <h1 id="mensagem-boas-vindas">
+                Carregando sua conta...
+            </h1>
 
             <p>
                 Aqui você acompanha suas reservas e organiza
@@ -55,32 +57,64 @@
 
             <div class="painel-grid">
 
+                <!-- RESERVAS -->
                 <article class="painel-card">
+
                     <div class="painel-icone">✈️</div>
+
                     <h3>Minhas reservas</h3>
-                    <p>Consulte e acompanhe suas solicitações de viagem.</p>
+
+                    <p>
+                        Consulte e acompanhe suas solicitações de viagem.
+                    </p>
+
                     <a href="#">Acessar reservas</a>
+
                 </article>
 
+                <!-- PACOTES -->
                 <article class="painel-card">
+
                     <div class="painel-icone">🌎</div>
+
                     <h3>Meus pacotes</h3>
-                    <p>Explore os pacotes disponíveis para sua próxima aventura.</p>
+
+                    <p>
+                        Explore os pacotes disponíveis para sua próxima aventura.
+                    </p>
+
                     <a href="../pacotes.html">Explorar pacotes</a>
+
                 </article>
 
+                <!-- FAVORITOS -->
                 <article class="painel-card">
+
                     <div class="painel-icone">❤️</div>
+
                     <h3>Destinos favoritos</h3>
-                    <p>Consulte os lugares que deseja conhecer.</p>
+
+                    <p>
+                        Consulte os lugares que deseja conhecer.
+                    </p>
+
                     <a href="../destinos.html">Ver destinos</a>
+
                 </article>
 
+                <!-- PERFIL -->
                 <article class="painel-card">
+
                     <div class="painel-icone">👤</div>
+
                     <h3>Meu perfil</h3>
-                    <p>Consulte e atualize suas informações pessoais.</p>
+
+                    <p>
+                        Consulte e atualize suas informações pessoais.
+                    </p>
+
                     <a href="#">Meu perfil</a>
+
                 </article>
 
             </div>
@@ -105,64 +139,94 @@
 
     </main>
 
+    <!-- RODAPÉ -->
     <footer>
+
         <p>© 2026 World Explorer. Todos os direitos reservados.</p>
+
     </footer>
 
-    <!-- ENCERRAR SESSÃO -->
+    <!-- VERIFICAÇÃO DA SESSÃO E LOGOUT -->
     <script>
 
-        const botaoSair = document.getElementById("botao-sair");
+        const API_SESSAO =
+            "http://127.0.0.1:8000/api/verificar_sessao.php";
 
-        // CARREGAR NOME DO CLIENTE
-async function carregarDadosCliente() {
+        const API_LOGOUT =
+            "http://127.0.0.1:8000/api/logout.php";
 
-    try {
+        const mensagemBoasVindas =
+            document.getElementById("mensagem-boas-vindas");
 
-        const resposta = await fetch(
-            "http://127.0.0.1:8000/api/verificar_sessao.php",
-            {
-                credentials: "include"
+        const botaoSair =
+            document.getElementById("botao-sair");
+
+
+        // VERIFICAR USUÁRIO LOGADO
+        async function carregarDadosCliente() {
+
+            try {
+
+                const resposta = await fetch(API_SESSAO, {
+                    method: "GET",
+                    credentials: "include"
+                });
+
+                const dados = await resposta.json();
+
+                console.log("Dados da sessão:", dados);
+
+                if (!resposta.ok || !dados.usuario) {
+
+                    window.location.href = "../autenticacao/login.html";
+                    return;
+
+                }
+
+                // REDIRECIONAR ADMINISTRADOR
+                if (dados.usuario.tipo === "admin") {
+
+                    window.location.href = "../admin/dashboard.html";
+                    return;
+
+                }
+
+                // PERMITIR SOMENTE CLIENTES
+                if (dados.usuario.tipo !== "cliente") {
+
+                    window.location.href = "../autenticacao/login.html";
+                    return;
+
+                }
+
+                // MOSTRAR NOME DO CLIENTE
+                mensagemBoasVindas.textContent =
+                    `Bem-vindo(a), ${dados.usuario.nome}!`;
+
+            } catch (erro) {
+
+                console.error("Erro ao carregar conta:", erro);
+
+                mensagemBoasVindas.textContent =
+                    "Não foi possível carregar sua conta.";
+
             }
-        );
 
-        if (!resposta.ok) {
-            window.location.href = "../autenticacao/login.html";
-            return;
         }
 
-        const dados = await resposta.json();
 
-        if (dados.usuario.tipo !== "cliente") {
-            window.location.href = "../admin/dashboard.html";
-            return;
-        }
-
-        document.getElementById("mensagem-boas-vindas").textContent =
-            `Bem-vindo(a), ${dados.usuario.nome}!`;
-
-    } catch (erro) {
-
-        console.error(erro);
-        alert("Não foi possível carregar os dados da sua conta.");
-
-    }
-
-}
-
-carregarDadosCliente();
-
+        // ENCERRAR SESSÃO
         botaoSair.addEventListener("click", async function () {
 
             try {
 
-                const resposta = await fetch(
-                    "http://127.0.0.1:8000/api/logout.php",
-                    {
-                        method: "POST",
-                        credentials: "include"
-                    }
-                );
+                const resposta = await fetch(API_LOGOUT, {
+
+                    method: "POST",
+
+                    credentials: "include"
+
+                });
 
                 if (resposta.ok) {
 
@@ -176,16 +240,19 @@ carregarDadosCliente();
 
             } catch (erro) {
 
-                console.error(erro);
+                console.error("Erro ao encerrar sessão:", erro);
+
                 alert("Erro ao conectar com o servidor.");
 
             }
 
         });
 
+
+        // INICIAR
+        carregarDadosCliente();
+
     </script>
 
 </body>
 </html>
-
-

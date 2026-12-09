@@ -22,7 +22,7 @@ function imagemPadrao($nome) {
     $nome = strtolower($nome);
 
     if (strpos($nome, "copacabana") !== false) {
-        return "http://127.0.0.1:5501/frontend/imagens/Rio%20de%20Janeiro.jpg";
+        return "http://127.0.0.1:5500/frontend/imagens/Rio%20de%20Janeiro.jpg";
     }
 
     if (strpos($nome, "torre eiffel") !== false) {
@@ -30,10 +30,10 @@ function imagemPadrao($nome) {
     }
 
     if (strpos($nome, "disney") !== false) {
-        return "http://127.0.0.1:5501/frontend/imagens/disney.jpg";
+        return "http://127.0.0.1:5500/frontend/imagens/disney.jpg";
     }
 
-    return "http://127.0.0.1:5501/frontend/imagens/image.png";
+    return "http://127.0.0.1:5500/frontend/imagens/image.png";
 }
 
 $metodo = $_SERVER["REQUEST_METHOD"];

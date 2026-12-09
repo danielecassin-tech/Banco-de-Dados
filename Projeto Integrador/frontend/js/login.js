@@ -26,6 +26,9 @@ formulario.addEventListener("submit", async function (event) {
 
         const dados = await resposta.json();
 
+        console.log("Dados recebidos:", dados);
+console.log("Tipo de usuário:", dados.usuario.tipo);
+
         if (!resposta.ok) {
             mensagem.textContent =
                 dados.erro || "Não foi possível realizar o login.";
@@ -34,11 +37,11 @@ formulario.addEventListener("submit", async function (event) {
 
         mensagem.textContent = "Login realizado com sucesso!";
 
-        if (dados.usuario.tipo === "admin") {
-            window.location.href = "../admin/dashboard.html";
-        } else {
-            window.location.href = "../cliente/painel.html";
-        }
+       if (dados.usuario.tipo === "admin") {
+    window.location.href = "http://127.0.0.1:5501/frontend/admin/dashboard.html";
+} else {
+    window.location.href = "http://127.0.0.1:5501/frontend/cliente/painel.html";
+}
 
     } catch (erro) {
         console.error(erro);

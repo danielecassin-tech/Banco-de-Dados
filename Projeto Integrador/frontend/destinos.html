@@ -95,37 +95,6 @@
     <script src="js/destinos-publicos.js"></script>
   
 
-<script>
-    async function verificarAdministrador() {
-        try {
-            const resposta = await fetch(
-                "http://127.0.0.1:8000/api/verificar_sessao.php",
-                {
-                    credentials: "include"
-                }
-            );
-
-            if (!resposta.ok) {
-                window.location.href = "../autenticacao/login.html";
-                return;
-            }
-
-            const dados = await resposta.json();
-
-            if (dados.usuario.tipo !== "admin") {
-                window.location.href = "../cliente/painel.html";
-            }
-
-        } catch (erro) {
-            console.error(erro);
-            window.location.href = "../autenticacao/login.html";
-        }
-    }
-
-    verificarAdministrador();
-</script>
-</body>
-
 </body>
 </html>
 

@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gerenciar clientes | World Explorer</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="painel-admin">
+
+    <header class="cabecalho">
+
+        <a href="../index.html" class="logo">
+            WORLD <span>EXPLORER</span>
+        </a>
+
+        <nav>
+            <a href="dashboard.html">Painel administrativo</a>
+            <a href="destinos.html">Destinos</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="../pacotes.html">Pacotes</a>
+        </nav>
+
+        <button type="button" class="botao-nav" id="botao-sair">
+            Sair da conta
+        </button>
+
+    </header>
+
+    <main>
+
+        <section class="admin-boas-vindas">
+
+            <p>ÁREA ADMINISTRATIVA</p>
+
+            <h1>Gerenciamento de clientes</h1>
+
+            <p>
+                Consulte e acompanhe os usuários cadastrados
+                na plataforma World Explorer.
+            </p>
+
+        </section>
+
+        <section class="admin-conteudo">
+
+            <h2>Clientes cadastrados</h2>
+
+            <div class="admin-card">
+
+                <label for="pesquisa-clientes">
+                    Pesquisar cliente
+                </label>
+
+                <input
+                    type="search"
+                    id="pesquisa-clientes"
+                    placeholder="Digite o nome ou e-mail do cliente..."
+                >
+
+                <p id="mensagem-clientes">
+                    Carregando clientes...
+                </p>
+
+                <div class="tabela-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Telefone</th>
+                                <th>Cadastro</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-clientes">
+                            <!-- Clientes serão carregados pelo JavaScript -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 World Explorer. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="../js/clientes.js"></script>
+
+</body>
+</html>
+
